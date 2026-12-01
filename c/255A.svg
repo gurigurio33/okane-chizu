@@ -59,6 +59,6 @@
 <text class="th" x="146" y="599" text-anchor="middle" dominant-baseline="central">＋</text>
 <rect x="166" y="586" width="30" height="24" rx="2" fill="none" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="3 3"/>
 <text class="ts" x="208" y="590">株主優待</text>
-<text class="th" x="208" y="608">まだ調べていません</text>
-<text id="total-line" class="th" x="190" y="634" text-anchor="middle" style="fill:#1D9E75">配当だけで 12,300円</text>
+<text class="th" x="208" y="608">なし</text>
+<text id="total-line" class="th" x="190" y="634" text-anchor="middle" style="fill:#1D9E75">合計 12,300円</text>
 </svg>

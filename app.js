@@ -62,6 +62,19 @@ async function showMap(c) {
       '<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener">PDL1.0</a>。' +
       `${escapeHtml(c.src.replace(/^EDINET（金融庁）の/, ""))}をもとに、ぐりおが100株ぶんに直して作成（まるめています）。`
     : `出典：${escapeHtml(c.src)}。100株ぶんに直して、まるめています。`;
+  // 優待：いつ・どこで確かめたか（変わることがあるので）
+  const caution = "※優待は変わっている可能性があるため、株を買う前は、ご自身で会社の公式サイトなどで確認してください。";
+  if (c.yutai_checked && c.yutai_source === "有報") {
+    $("m-yutai").textContent =
+      `優待は、有価証券報告書（${c.yutai_checked}提出）に書かれていた内容を、ぐりおが短くまとめたものです。${caution}`;
+  } else if (c.yutai_checked) {
+    const where = c.yutai_url
+      ? `<a href="${escapeHtml(c.yutai_url)}" target="_blank" rel="noopener">会社のページ</a>で`
+      : "";
+    $("m-yutai").innerHTML = `優待は${escapeHtml(c.yutai_checked)}に${where}確かめたものです。${caution}`;
+  } else {
+    $("m-yutai").textContent = "優待はまだ調べていません。";
+  }
   $("price").value = "";
   $("m-svg").innerHTML = '<p class="muted" style="padding:16px">地図を読みこんでいます…</p>';
   document.title = `${c.short}｜100株のおかね地図`;

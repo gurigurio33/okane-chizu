@@ -58,8 +58,8 @@
 <text class="ts" x="60" y="590">配当</text>
 <text class="th" x="60" y="608">1,300円</text>
 <text class="th" x="146" y="599" text-anchor="middle" dominant-baseline="central">＋</text>
-<rect x="166" y="586" width="30" height="24" rx="2" fill="none" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="166" y="586" width="30" height="24" rx="2" fill="#9FE1CB"/><rect x="162" y="580" width="38" height="8" rx="2" fill="#1D9E75"/><rect x="178" y="580" width="6" height="30" fill="#0F6E56"/>
 <text class="ts" x="208" y="590">株主優待</text>
-<text class="th" x="208" y="608">まだ調べていません</text>
-<text id="total-line" class="th" x="190" y="634" text-anchor="middle" style="fill:#1D9E75">配当だけで 1,300円</text>
+<text class="th" x="208" y="608">優待券 2枚</text>
+<text id="total-line" class="th" x="190" y="634" text-anchor="middle" style="fill:#1D9E75">合計 1,300円＋優待</text>
 </svg>
