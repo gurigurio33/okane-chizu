@@ -38,16 +38,44 @@ function search(q) {
 
 const SHOW_MAX = 100; // 一覧に一度に出す数（全部だと4,000社近くになって重い）
 
-function renderList() {
-  const hits = search($("q").value);
-  $("list").innerHTML = hits.slice(0, SHOW_MAX).map((c) =>
-    `<li${c.ok ? "" : ' class="not-yet"'}><a href="#${c.code}"><span class="code">${c.code}</span>` +
+// 何も入れていないときに出す、よく知られている会社の例（順位やおすすめではない）。
+// 地図がまだない会社は出さない。
+const FEATURED = ["7203", "7974", "9983", "8306", "9434", "8058", "9020", "3382", "4661", "9843"];
+
+function itemHtml(c) {
+  return `<li${c.ok ? "" : ' class="not-yet"'}><a href="#${c.code}"><span class="code">${c.code}</span>` +
     `<span class="name">${escapeHtml(c.short)}</span>` +
-    `<span class="period">${escapeHtml(c.period)}</span></a></li>`).join("");
+    `<span class="period">${escapeHtml(c.period)}</span></a></li>`;
+}
+
+function renderList() {
+  const q = $("q").value;
+  if (!norm(q)) {
+    const list = FEATURED.map((code) => companies.find((c) => c.code === code)).filter((c) => c && c.ok);
+    $("list-title").textContent = "よく知られている会社の例";
+    $("list").innerHTML = list.map(itemHtml).join("");
+    $("empty").hidden = $("more").hidden = true;
+    return;
+  }
+  const hits = search(q);
+  $("list-title").textContent = hits.length ? `${hits.length.toLocaleString("ja-JP")}社 見つかりました` : "";
+  $("list").innerHTML = hits.slice(0, SHOW_MAX).map(itemHtml).join("");
   $("empty").hidden = hits.length > 0;
   const more = hits.length - SHOW_MAX;
   $("more").hidden = more <= 0;
   $("more").textContent = `ほかに ${more.toLocaleString("ja-JP")} 社あります。コードか会社名で しぼってください。`;
+}
+
+// 「さがす」ボタン・Enter：1社にしぼれたら（またはコードがぴったりなら）その地図へ
+function submitSearch(e) {
+  e.preventDefault();
+  const q = norm($("q").value);
+  if (!q) { $("q").focus(); return; }
+  const hits = search($("q").value);
+  const exact = hits.find((c) => norm(c.code) === q);
+  if (exact) location.hash = exact.code;
+  else if (hits.length === 1) location.hash = hits[0].code;
+  else { $("q").blur(); $("list-title").scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 
 // ---------- 地図の画面 ----------
@@ -122,6 +150,9 @@ function route() {
     document.title = "100株のおかね地図";
     $("home").hidden = false;
     renderList();
+    // パソコン（マウスがある画面）では、すぐ打てるように入力欄を選んでおく。
+    // スマホではキーボードが急に出ると見にくいので、しない。
+    if (window.matchMedia("(pointer: fine)").matches) $("q").focus();
     return;
   }
   const c = companies.find((x) => x.code === code);
@@ -147,12 +178,7 @@ async function start() {
     return;
   }
   $("q").addEventListener("input", renderList);
-  // 4けたのコードを入れて Enter を押したら、その会社の地図へ
-  $("q").addEventListener("keydown", (e) => {
-    if (e.key !== "Enter") return;
-    const hits = search($("q").value);
-    if (hits.length === 1) location.hash = hits[0].code;
-  });
+  $("search-form").addEventListener("submit", submitSearch);
   $("price").addEventListener("input", updatePrice);
   window.addEventListener("hashchange", route);
   route();

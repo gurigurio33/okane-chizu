@@ -20,13 +20,19 @@
   <!-- 1画面目：検索 -->
   <section id="home" hidden>
     <p class="lead">会社の1年のお金の流れを、<b>100株を持っている人の分</b>に小さくして、町の地図にしました。</p>
-    <label class="search">
-      <span>銘柄コード（4けた）か 会社名</span>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：7203、トヨタ">
-    </label>
+    <form id="search-form" class="search-box" role="search">
+      <label for="q" class="search-title">会社をさがす</label>
+      <div class="search-row">
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="例：7203、トヨタ">
+        <button type="submit">さがす</button>
+      </div>
+      <p class="search-hint">銘柄コード（4けた）か、会社の名前を入れてください。ひらがなでもさがせます。</p>
+    </form>
+    <h2 id="list-title" class="list-title"></h2>
     <ul id="list" class="list"></ul>
     <p id="more" class="muted" hidden></p>
-    <p id="empty" class="muted" hidden>見つかりませんでした。</p>
+    <p id="empty" class="muted" hidden>見つかりませんでした。コードか名前を、もう一度たしかめてください。</p>
   </section>
 
   <!-- 地図の画面 -->

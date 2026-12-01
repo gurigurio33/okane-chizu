@@ -6,6 +6,11 @@
   --ink: #2C2C2A;
   --muted: #5F5E5A;
   --line: #D3D1C7;
+  /* 本の地図の色から、少しだけ足す（緑だけにならないように） */
+  --coin-d: #BA7517;   /* コインのふち */
+  --coin-ink: #3B2300; /* オレンジの上の文字（読みやすい濃い茶） */
+  --cream: #FFF6E5;    /* うすいオレンジ */
+  --mint: #EAF5F0;     /* うすい緑 */
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -22,6 +27,7 @@ a { color: var(--green); }
 
 .bar {
   background: var(--green);
+  border-bottom: 4px solid var(--coin);
   padding: 10px 16px;
   position: sticky; top: 0; z-index: 1;
 }
@@ -32,24 +38,56 @@ a { color: var(--green); }
 .brand img { border-radius: 6px; }
 
 main { max-width: 480px; margin: 0 auto; padding: 16px; }
-.lead { margin: 4px 0 16px; }
+.lead { margin: 4px 0 16px; font-size: 15px; }
+.lead b { background: linear-gradient(transparent 60%, #FCE3B6 60%); }
 .muted { color: var(--muted); font-size: 14px; }
 
-.search span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-.search input, .price input {
+/* 検索：いちばん大事なところなので、大きく目立たせる */
+.search-box {
+  background: #fff; border: 2px solid var(--green); border-radius: 16px;
+  padding: 14px 14px 10px; margin: 0 0 20px; box-shadow: 0 2px 8px rgba(15, 110, 86, .12);
+}
+.search-title { display: block; font-size: 20px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.search-row { display: flex; gap: 8px; }
+.search-row input {
+  flex: 1; min-width: 0; font-size: 20px; padding: 12px 14px;
+  border: 2px solid var(--green-l); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.search-row input::placeholder { color: #9C9A92; }
+.search-row input:focus { outline: 3px solid rgba(239, 159, 39, .5); outline-offset: 1px; border-color: var(--green); }
+.search-row button {
+  flex: none; font-size: 18px; font-weight: 700; padding: 0 18px;
+  background: var(--coin); color: var(--coin-ink); border: 2px solid var(--coin-d);
+  border-radius: 10px; cursor: pointer;
+}
+.search-row button:hover { background: #F5B04A; }
+.search-row button:active { background: #E08E14; }
+.search-hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
+.list-title {
+  font-size: 15px; color: var(--ink); font-weight: 700; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.list-title:not(:empty)::before {
+  content: ""; width: 6px; height: 18px; border-radius: 3px; background: var(--coin); flex: none;
+}
+
+.price input {
   width: 100%; font-size: 18px; padding: 10px 12px;
   border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
 }
-.search input:focus, .price input:focus { outline: none; border-color: var(--green-l); }
+.price input:focus { outline: none; border-color: var(--green-l); }
 
-.list { list-style: none; padding: 0; margin: 16px 0; }
+.list { list-style: none; padding: 0; margin: 0 0 16px; }
 .list li + li { margin-top: 8px; }
 .list a {
   display: flex; align-items: center; gap: 12px;
   background: #fff; border: 1px solid var(--line); border-radius: 12px;
   padding: 12px 14px; text-decoration: none; color: var(--ink);
 }
-.list a:active { background: #F1EFE8; }
+.list a { transition: border-color .15s, background .15s; }
+.list a:hover { border-color: var(--green-l); background: var(--mint); }
+.list a:active { background: #DDEFE7; }
+.list a::after { content: "›"; color: var(--coin-d); font-size: 22px; line-height: 1; flex: none; }
 .list .code {
   font-weight: 700; color: #fff; background: var(--green);
   border-radius: 6px; padding: 0 8px; font-size: 14px; flex: none;
@@ -58,8 +96,14 @@ main { max-width: 480px; margin: 0 auto; padding: 16px; }
 .list .period { font-size: 12px; color: var(--muted); flex: none; }
 .list .not-yet a { opacity: 0.55; }
 
-.back { display: inline-block; margin-bottom: 8px; font-size: 14px; }
-h1 { font-size: 22px; margin: 0; line-height: 1.4; }
+.back {
+  display: inline-block; margin-bottom: 12px; font-size: 14px; font-weight: 700;
+  text-decoration: none; background: #fff; border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 14px;
+}
+.back:hover { border-color: var(--green-l); background: var(--mint); }
+h1 { font-size: 24px; margin: 0; line-height: 1.4; }
+#m-meta { margin: 2px 0 0; }
 .svgbox {
   margin: 12px 0; background: #FAF7F0; border: 1px solid var(--line); border-radius: 12px;
   overflow: hidden;
@@ -70,9 +114,11 @@ h1 { font-size: 22px; margin: 0; line-height: 1.4; }
   padding: 10px 12px; margin: 0 0 16px;
 }
 .price {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  background: var(--cream); border: 1px solid #F2D7A6; border-radius: 12px; padding: 12px 14px;
 }
-.price label { font-size: 14px; display: block; margin-bottom: 6px; }
+.price label { font-size: 15px; font-weight: 700; color: var(--coin-ink); display: block; margin-bottom: 6px; }
+.price input { border-color: #E9C98F; }
+.price input:focus { border-color: var(--coin-d); }
 .price-row { display: flex; align-items: center; gap: 8px; }
 .price-row input { flex: 1; }
 .price-out-strong { color: var(--green); font-weight: 700; font-size: 16px; }
@@ -85,3 +131,7 @@ footer {
   border-top: 1px solid var(--line);
 }
 footer p { margin: 4px 0; }
+footer p:first-child {
+  background: var(--cream); border: 1px solid #F2D7A6; border-radius: 10px;
+  padding: 8px 12px; color: var(--coin-ink); margin-bottom: 10px;
+}
