@@ -136,6 +136,12 @@ h1 { font-size: 24px; margin: 0; line-height: 1.4; }
 #price-out { margin: 8px 0 0; }
 .source { font-size: 12px; color: var(--muted); margin-top: 16px; }
 .none-msg { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-align: center; }
+.none-msg p { margin: 0; }
+.none-msg .none-why {
+  margin-top: 14px; text-align: left; font-size: 15px; line-height: 1.7;
+  background: var(--cream); border: 1px solid #F2D7A6; border-radius: 10px; padding: 10px 12px; color: var(--coin-ink);
+}
+.none-why:empty { display: none; }
 
 footer {
   max-width: 480px; margin: 8px auto 0; padding: 16px; font-size: 13px; color: var(--muted);

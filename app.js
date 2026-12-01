@@ -190,6 +190,10 @@ function route() {
     current = null;
     document.title = "100株のおかね地図";
     $("none-code").textContent = c ? `${c.code} ${c.name}` : code;
+    // 地図にできない理由（build.py が index.json に入れたもの）
+    $("none-why").textContent = c
+      ? (c.why ? `理由：${c.why}` : "")
+      : "この銘柄コードの会社は、一覧に見つかりませんでした。コードをもう一度たしかめてください。";
     $("none").hidden = false;
   }
   window.scrollTo(0, 0);

@@ -59,6 +59,6 @@
 <text class="th" x="146" y="599" text-anchor="middle" dominant-baseline="central">＋</text>
 <rect x="166" y="586" width="30" height="24" rx="2" fill="#9FE1CB"/><rect x="162" y="580" width="38" height="8" rx="2" fill="#1D9E75"/><rect x="178" y="580" width="6" height="30" fill="#0F6E56"/>
 <text class="ts" x="208" y="590">株主優待</text>
-<text class="th" x="208" y="608">新聞デジタル版 3か月購読券</text>
+<text class="th" x="208" y="608" style="font-size:12px">新聞デジタル版 3か月購読券</text>
 <text id="total-line" class="th" x="190" y="634" text-anchor="middle" style="fill:#1D9E75">合計 8,700円＋優待</text>
 </svg>
