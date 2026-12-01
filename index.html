@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100株のおかね地図</title>
+<meta name="description" content="決算の数字を「100株ぶん」に小さくして、お金の流れを絵の町にした地図。">
+<meta name="theme-color" content="#0F6E56">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a href="#" class="brand"><img src="icon.png" alt="" width="28" height="28">100株のおかね地図</a>
+</header>
+
+<main>
+  <!-- 1画面目：検索 -->
+  <section id="home" hidden>
+    <p class="lead">会社の1年のお金の流れを、<b>100株を持っている人の分</b>に小さくして、町の地図にしました。</p>
+    <label class="search">
+      <span>銘柄コード（4けた）か 会社名</span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="例：7203、トヨタ">
+    </label>
+    <ul id="list" class="list"></ul>
+    <p id="more" class="muted" hidden></p>
+    <p id="empty" class="muted" hidden>見つかりませんでした。</p>
+  </section>
+
+  <!-- 地図の画面 -->
+  <section id="map" hidden>
+    <a href="#" class="back">← 会社をえらびなおす</a>
+    <h1 id="m-name"></h1>
+    <p id="m-meta" class="muted"></p>
+    <div id="m-svg" class="svgbox"></div>
+    <p id="m-note" class="note"></p>
+    <div class="price">
+      <label for="price">今の株価を入れると、100株の値段と利回りが出ます</label>
+      <div class="price-row">
+        <span>1株</span>
+        <input id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="例：3000">
+        <span>円</span>
+      </div>
+      <p id="price-out" class="muted">入れなくても地図は見られます。入れた株価はこのページの中だけで計算し、どこにも送りません。</p>
+    </div>
+    <p id="m-source" class="source"></p>
+  </section>
+
+  <!-- 地図にできない会社 -->
+  <section id="none" hidden>
+    <a href="#" class="back">← 会社をえらびなおす</a>
+    <p class="none-msg"><b id="none-code"></b><br>この会社はまだ地図にできません。</p>
+  </section>
+</main>
+
+<footer>
+  <p><b>決算をもとにした絵で、投資をすすめるものではありません。</b></p>
+  <p>数字は、金融庁のEDINETで公開されている有価証券報告書をもとに、ぐりおが100株ぶんに直して作ったものです（国が作ったそのままの数字ではありません）。まちがいがあるかもしれないので、くわしくは各社の報告書をご確認ください。</p>
+  <p>作：ぐりお</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

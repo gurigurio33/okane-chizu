@@ -1,0 +1,87 @@
+:root {
+  --green: #0F6E56;
+  --green-l: #1D9E75;
+  --coin: #EF9F27;
+  --bg: #FAF7F0;
+  --ink: #2C2C2A;
+  --muted: #5F5E5A;
+  --line: #D3D1C7;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+[hidden] { display: none !important; }
+a { color: var(--green); }
+
+.bar {
+  background: var(--green);
+  padding: 10px 16px;
+  position: sticky; top: 0; z-index: 1;
+}
+.brand {
+  color: #fff; text-decoration: none; font-weight: 700; font-size: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand img { border-radius: 6px; }
+
+main { max-width: 480px; margin: 0 auto; padding: 16px; }
+.lead { margin: 4px 0 16px; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.search span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.search input, .price input {
+  width: 100%; font-size: 18px; padding: 10px 12px;
+  border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.search input:focus, .price input:focus { outline: none; border-color: var(--green-l); }
+
+.list { list-style: none; padding: 0; margin: 16px 0; }
+.list li + li { margin-top: 8px; }
+.list a {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; text-decoration: none; color: var(--ink);
+}
+.list a:active { background: #F1EFE8; }
+.list .code {
+  font-weight: 700; color: #fff; background: var(--green);
+  border-radius: 6px; padding: 0 8px; font-size: 14px; flex: none;
+}
+.list .name { font-weight: 700; flex: 1; }
+.list .period { font-size: 12px; color: var(--muted); flex: none; }
+.list .not-yet a { opacity: 0.55; }
+
+.back { display: inline-block; margin-bottom: 8px; font-size: 14px; }
+h1 { font-size: 22px; margin: 0; line-height: 1.4; }
+.svgbox {
+  margin: 12px 0; background: #FAF7F0; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden;
+}
+.svgbox svg { display: block; }
+.note {
+  background: #fff; border-left: 4px solid var(--coin); border-radius: 6px;
+  padding: 10px 12px; margin: 0 0 16px;
+}
+.price {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+.price label { font-size: 14px; display: block; margin-bottom: 6px; }
+.price-row { display: flex; align-items: center; gap: 8px; }
+.price-row input { flex: 1; }
+.price-out-strong { color: var(--green); font-weight: 700; font-size: 16px; }
+#price-out { margin: 8px 0 0; }
+.source { font-size: 12px; color: var(--muted); margin-top: 16px; }
+.none-msg { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-align: center; }
+
+footer {
+  max-width: 480px; margin: 8px auto 0; padding: 16px; font-size: 13px; color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+footer p { margin: 4px 0; }

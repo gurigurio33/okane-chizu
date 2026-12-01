@@ -1,0 +1,13 @@
+{
+  "name": "100株のおかね地図",
+  "short_name": "おかね地図",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#0F6E56",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon.png", "sizes": "400x400", "type": "image/png", "purpose": "any" }
+  ]
+}
