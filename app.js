@@ -84,6 +84,7 @@ async function showMap(c) {
   $("m-name").textContent = c.name;
   $("m-meta").textContent = `銘柄コード ${c.code} ／ ${c.period}の決算`;
   $("m-note").textContent = c.note;
+  setShare(c);
   // 出典の書き方は EDINET の利用規約（PDL1.0）の記載例にあわせる
   $("m-source").innerHTML = c.src.startsWith("EDINET")
     ? '出典：<a href="https://disclosure2.edinet-fsa.go.jp/" target="_blank" rel="noopener">EDINET閲覧（提出）サイト</a>、' +
@@ -117,6 +118,32 @@ async function showMap(c) {
     $("m-svg").innerHTML = '<p class="muted" style="padding:16px">地図を読みこめませんでした。</p>';
   }
   updatePrice();
+}
+
+// シェア：Xの投稿画面を開くリンク（文とアドレスを入れておくだけ。Xに何かを送るのは見た人が投稿したとき）。
+// 「買い」「おすすめ」などの言葉は入れない。
+function pageUrl(c) {
+  return `${location.origin}${location.pathname}#${c.code}`;
+}
+
+function setShare(c) {
+  const text = c.sales_text
+    ? `${c.short}を100株持つと、1年の売上は${c.sales_text}ぶん。お金の流れを町の地図にしました`
+    : `${c.short}の100株のおかね地図`;
+  const q = new URLSearchParams({ text, url: pageUrl(c), hashtags: "100株のおかね地図" });
+  $("share-x").href = `https://x.com/intent/post?${q.toString()}`;
+  $("share-copy").textContent = "アドレスをコピー";
+}
+
+async function copyUrl() {
+  if (!current) return;
+  try {
+    await navigator.clipboard.writeText(pageUrl(current));
+    $("share-copy").textContent = "コピーしました";
+  } catch (e) {
+    $("share-copy").textContent = "コピーできませんでした";
+  }
+  setTimeout(() => { $("share-copy").textContent = "アドレスをコピー"; }, 2000);
 }
 
 // 株価が入ったら、地図の上の行と下の段に「100株の値段」と「利回り」を足す
@@ -179,6 +206,7 @@ async function start() {
   }
   $("q").addEventListener("input", renderList);
   $("search-form").addEventListener("submit", submitSearch);
+  $("share-copy").addEventListener("click", copyUrl);
   $("price").addEventListener("input", updatePrice);
   window.addEventListener("hashchange", route);
   route();

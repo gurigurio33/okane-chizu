@@ -6,10 +6,22 @@
 <title>100株のおかね地図</title>
 <meta name="description" content="決算の数字を「100株ぶん」に小さくして、お金の流れを絵の町にした地図。">
 <meta name="theme-color" content="#0F6E56">
+<!-- Xなどにアドレスを貼ったときのカード -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="100株のおかね地図">
+<meta property="og:title" content="100株のおかね地図">
+<meta property="og:description" content="会社の1年のお金の流れを、100株を持つ人の分に小さくして町の地図にしました。上場会社 約1,700社。無料。作：ぐりお">
+<meta property="og:url" content="https://gurigurio33.github.io/okane-chizu/">
+<meta property="og:image" content="https://gurigurio33.github.io/okane-chizu/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="100株のおかね地図：お店から道とコインが流れ、税金・会社の金庫・あなたの家に分かれる町の地図">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612011334">
 </head>
 <body>
 <header class="bar">
@@ -42,6 +54,10 @@
     <p id="m-meta" class="muted"></p>
     <div id="m-svg" class="svgbox"></div>
     <p id="m-note" class="note"></p>
+    <div class="share">
+      <a id="share-x" class="share-x" href="#" target="_blank" rel="noopener">Xでシェアする</a>
+      <button id="share-copy" class="share-copy" type="button">アドレスをコピー</button>
+    </div>
     <div class="price">
       <label for="price">今の株価を入れると、100株の値段と利回りが出ます</label>
       <div class="price-row">
@@ -68,6 +84,6 @@
   <p>作：ぐりお</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=202612011334"></script>
 </body>
 </html>

@@ -113,6 +113,17 @@ h1 { font-size: 24px; margin: 0; line-height: 1.4; }
   background: #fff; border-left: 4px solid var(--coin); border-radius: 6px;
   padding: 10px 12px; margin: 0 0 16px;
 }
+/* シェア：Xの投稿画面を開くだけ（Xには何も送らない・登録もいらない） */
+.share { display: flex; gap: 8px; margin: 0 0 16px; }
+.share-x, .share-copy {
+  flex: 1; text-align: center; font-size: 15px; font-weight: 700; border-radius: 10px;
+  padding: 10px 8px; text-decoration: none; cursor: pointer; font-family: inherit; line-height: 1.4;
+}
+.share-x { background: #14171A; color: #fff; border: 2px solid #14171A; }
+.share-x:hover { background: #333; }
+.share-copy { background: #fff; color: var(--green); border: 2px solid var(--green-l); }
+.share-copy:hover { background: var(--mint); }
+
 .price {
   background: var(--cream); border: 1px solid #F2D7A6; border-radius: 12px; padding: 12px 14px;
 }
